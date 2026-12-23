@@ -38,7 +38,7 @@ Mount application data read-only under `/source`. Each line in
 ```yaml
 services:
   backup:
-    image: ghcr.io/housewatch-digital/backup-sidecar:0.3.0
+    image: ghcr.io/kaffolder7/backup-sidecar:0.3.0
     command: ["daemon"]
     environment:
       BACKUP_NAME: example-production
@@ -62,7 +62,7 @@ For a platform scheduler, use `command: ["idle"]` and schedule
 [Kubernetes](docs/platforms/kubernetes.md) guides.
 
 For PostgreSQL 18, use
-`ghcr.io/housewatch-digital/backup-sidecar:0.3.0-postgres18` and follow the
+`ghcr.io/kaffolder7/backup-sidecar:0.3.0-postgres18` and follow the
 [PostgreSQL guide](docs/engines/postgresql.md). Versioned tags are recommended in
 production; the moving `postgres18` tag is also published.
 
