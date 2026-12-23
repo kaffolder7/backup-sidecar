@@ -4,7 +4,7 @@ ARG VERSION=0.3.0
 
 LABEL org.opencontainers.image.title="Backup Sidecar" \
       org.opencontainers.image.description="Engine-aware database and file-volume backups to Restic repositories" \
-      org.opencontainers.image.source="https://github.com/Housewatch-Digital/backup-sidecar" \
+      org.opencontainers.image.source="https://github.com/kaffolder7/backup-sidecar" \
       org.opencontainers.image.version="$VERSION"
 
 RUN apk add --no-cache \

@@ -3,7 +3,7 @@
 Use the `postgres18` image for PostgreSQL 18 databases:
 
 ```text
-ghcr.io/housewatch-digital/backup-sidecar:0.3.0-postgres18
+ghcr.io/kaffolder7/backup-sidecar:0.3.0-postgres18
 ```
 
 The moving `postgres18` tag is convenient for testing, but a versioned tag makes

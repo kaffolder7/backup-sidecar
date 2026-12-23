@@ -15,7 +15,7 @@ services:
       retries: 10
 
   backup:
-    image: ghcr.io/housewatch-digital/backup-sidecar:0.3.0-postgres18
+    image: ghcr.io/kaffolder7/backup-sidecar:0.3.0-postgres18
     restart: unless-stopped
     init: true
     read_only: true
