@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install test tools
         run: sudo apt-get update && sudo apt-get install -y jq restic rsync sqlite3 util-linux
       - name: Run tests
@@ -52,7 +52,7 @@ jobs:
             image_target: postgres
             image_tag: sqlite-backup-sidecar:postgres18-dev
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build PostgreSQL ${{ matrix.major }} image
         run: >-
           docker build
