@@ -5,6 +5,7 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -41,19 +42,21 @@ jobs:
         with:
           images: ghcr.io/kaffolder7/backup-sidecar
           tags: |
+            type=raw,value=weekly${{ matrix.suffix }},enable=${{ github.event_name == 'schedule' }}
             type=semver,pattern={{version}},suffix=${{ matrix.suffix }}
             type=semver,pattern={{major}}.{{minor}},suffix=${{ matrix.suffix }}
-            type=raw,value=${{ matrix.moving_tag }},enable=${{ matrix.publish_moving_tag }}
-            type=sha,suffix=${{ matrix.suffix }}
+            type=raw,value=${{ matrix.moving_tag }},enable=${{ matrix.publish_moving_tag && github.event_name != 'schedule' }}
+            type=sha,suffix=${{ matrix.suffix }},enable=${{ github.event_name != 'schedule' }}
       - name: Build and publish
         uses: docker/build-push-action@v6
         with:
           context: .
           target: ${{ matrix.target }}
           platforms: linux/amd64,linux/arm64
+          pull: true
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            VERSION=${{ github.ref_name }}
+            VERSION=${{ github.event_name == 'schedule' && format('weekly-{0}', github.sha) || github.ref_name }}
             POSTGRES_MAJOR=${{ matrix.postgres_major }}
