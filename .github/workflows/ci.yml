@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "27 5 * * 1"
 
 permissions:
   contents: read
@@ -32,6 +34,14 @@ jobs:
         run: make image
       - name: Run container integration test
         run: make test-container
+      - name: Scan image for fixable high and critical vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: "sqlite-backup-sidecar:dev"
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
 
   postgres:
     runs-on: ubuntu-latest
@@ -48,10 +58,26 @@ jobs:
           docker build
           --target ${{ matrix.image_target }}
           --build-arg POSTGRES_MAJOR=${{ matrix.major }}
-          --build-arg VERSION=$(cat VERSION)
+          --build-arg VERSION="$(cat VERSION)"
           --tag ${{ matrix.image_tag }}
           .
       - name: Run PostgreSQL ${{ matrix.major }} container integration test
         env:
           BACKUP_POSTGRES_TEST_IMAGE: ${{ matrix.image_tag }}
         run: tests/test_postgres_container.sh
+      - name: Scan image for fixable high and critical vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: "${{ matrix.image_tag }}"
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+  weekly:
+    if: github.event_name == 'schedule'
+    needs: [test, postgres]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/publish.yml

@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.title="Backup Sidecar" \
       org.opencontainers.image.source="https://github.com/kaffolder7/backup-sidecar" \
       org.opencontainers.image.version="$VERSION"
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && apk add --no-cache \
       ca-certificates \
       jq \
       restic \

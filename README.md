@@ -184,3 +184,15 @@ The test suite exercises live SQLite WAL-mode writes, multiple databases,
 PostgreSQL custom-format dumps, PostgreSQL extensions, file-only backups, hooks,
 restore verification, compatibility behavior, and a real local Restic repository
 when Restic is installed.
+
+## Dependency and image maintenance
+
+Dependabot checks the Alpine base image and GitHub Actions every Monday.
+CI runs integration tests and Trivy scans on both Linux amd64 images. Fixable
+HIGH or CRITICAL vulnerabilities fail CI. Review findings in the job logs.
+
+On Mondays at 05:27 UTC, CI rebuilds from main to pick up Alpine package
+updates. If both jobs pass, the publish workflow builds amd64 and arm64
+images and pushes the moving tags `weekly` and `weekly-postgres18` to GHCR.
+These builds can include unreleased changes. Production deployments pinned to
+release tags need a new release and redeployment to receive package updates.
